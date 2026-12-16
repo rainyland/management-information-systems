@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainy · 管理信息系统</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --blue:#2563eb;
+    --blue-bg:#eff6ff;
+    --red:#dc2626;
+    --red-bg:#fef2f2;
+    --green:#059669;
+    --green-bg:#ecfdf5;
+    --amber:#b45309;
+    --amber-bg:#fffbeb;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    line-height:1.7;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px;}
+  header{
+    background:linear-gradient(135deg,#1d4ed8,#2563eb);
+    color:#fff;
+    border-radius:16px;
+    padding:26px 24px;
+    margin-bottom:20px;
+    box-shadow:0 8px 24px rgba(37,99,235,.18);
+  }
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.5px;}
+  header p{margin:0;opacity:.92;font-size:14px;}
+  .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    padding:2px 10px;
+    border-radius:999px;
+    font-size:12px;
+    margin-right:6px;
+    margin-top:8px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 18px 14px;
+    margin:16px 0;
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+  }
+  .card h2{
+    margin:0 0 12px;
+    font-size:18px;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2 .num{
+    display:inline-flex;
+    width:26px;height:26px;
+    align-items:center;justify-content:center;
+    background:var(--blue-bg);
+    color:var(--blue);
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+  }
+  h3{font-size:15px;margin:14px 0 8px;color:#111827;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 12px;
+    font-size:14px;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th{background:#f9fafb;font-weight:600;white-space:nowrap;}
+  .chain{
+    background:#f8fafc;
+    border:1px dashed #cbd5e1;
+    border-radius:10px;
+    padding:10px 12px;
+    font-weight:600;
+    margin:8px 0;
+  }
+  .wrong{
+    background:var(--red-bg);
+    border:1px solid #fecaca;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:12px 0;
+  }
+  .wrong strong{color:var(--red);}
+  ul.tight{margin:6px 0 10px;padding-left:20px;}
+  ul.tight li{margin:4px 0;}
+  .footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:26px;
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;padding:0;}
+    header{box-shadow:none;background:#1d4ed8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card{break-inside:avoid;box-shadow:none;}
+  }
+
+.chapnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin:0 0 6px}
+.chapnav a{color:var(--blue);text-decoration:none;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap;cursor:pointer}
+.chapnav a:hover{background:var(--blue-bg)}
+.chapnav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chapnav a.rand{border-style:dashed;color:var(--muted)}
+.view{display:none}
+.view.on{display:block}
+.view .card:first-child{margin-top:4px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;font-size:13px}
+.pager a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:#fff}
+.pager a:hover{background:var(--blue-bg)}
+.pager span{color:#b8c0cc;border:1px dashed var(--line);border-radius:10px;padding:8px 14px}
+.footlink{text-align:center;font-size:13px;color:var(--muted);margin:10px 0 30px}
+.footlink a{color:var(--blue);text-decoration:none;border-bottom:1px dashed var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>管理信息系统 · 复习速记</h1>
+  <p>按资料整理：计算机基础 / 02-03章 / 06章 / 07章 / 08章 / 10章 / 11章</p>
+  <div>
+    <span class="badge">选择·判断·填空</span>
+    <span class="badge">按章节速查</span>
+    <span class="badge">红框＝易错点</span>
+  </div>
+</header>
+
+  <nav class="chapnav" id="chapnav">
+    <a data-view="ch1">第一章 计算机基础</a>
+    <a data-view="ch2">第二·三章 企业与战略</a>
+    <a data-view="ch6">第六章 数据库</a>
+    <a data-view="ch7">第七章 数据挖掘</a>
+    <a data-view="ch8">第八章 应用实例</a>
+    <a data-view="ch10">第十章 决策</a>
+    <a data-view="ch11">第十一章 MIS与系统</a>
+  </nav>
+
+  <div class="view" id="view-ch1">
+<div class="card">
+  <h2><span class="num">1</span>计算机基础</h2>
+
+  <table>
+    <tr><th>考点</th><th>答案</th></tr>
+    <tr><td>计算机五大部件</td><td>运算器、控制器、存储器、输入设备、输出设备</td></tr>
+    <tr><td>CPU 组成</td><td><strong>运算器 + 控制器</strong></td></tr>
+    <tr><td>控制器</td><td>取指令、译码、发控制信号，指挥协调；<strong>本身不进行运算</strong></td></tr>
+    <tr><td>存储器</td><td>分内存（主存）与外存（辅存）</td></tr>
+    <tr><td>内存</td><td>速度快、临时存放、<strong>断电易失</strong>；分 RAM 和 ROM</td></tr>
+    <tr><td>RAM</td><td>随机存取，可读写，<strong>断电丢失</strong></td></tr>
+    <tr><td>ROM</td><td>只读，<strong>断电保留</strong></td></tr>
+    <tr><td>外存</td><td>长期保存、容量大、速度较慢，如硬盘、U盘</td></tr>
+    <tr><td>摩尔定律</td><td>集成电路上晶体管数量约<strong>每18~24个月翻一番</strong>，性能提升、成本下降</td></tr>
+    <tr><td>冯·诺依曼体系结构</td><td>五大部件、<strong>二进制</strong>、<strong>存储程序</strong>、<strong>程序和数据存入同一存储器</strong></td></tr>
+    <tr><td>边缘计算</td><td>靠近数据源、设备侧的网络边缘节点就近计算；<strong>降低时延、降低带宽压力、保护隐私</strong>；与云计算<strong>互补</strong></td></tr>
+  </table>
+
+  <div class="wrong">
+    <strong>易错：</strong>边缘计算<strong>不替代</strong>云计算。云中心集中处理大规模非实时任务，边缘就近处理低时延任务。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch2">
+<div class="card">
+  <h2><span class="num">2</span>企业要素 · 业务流程 · 企业战略</h2>
+
+  <h3>企业基本要素</h3>
+  <ul class="tight">
+    <li>以<strong>获取利润</strong>为目的</li>
+    <li>从事社会商品<strong>生产、流通</strong>等经济活动</li>
+    <li>拥有一定数量和技术水平的<strong>生产设备与资金</strong></li>
+    <li>具备开展经营活动的<strong>场所</strong></li>
+  </ul>
+
+  <h3>业务流程四要素</h3>
+  <div class="chain">活动 · 活动间的逻辑关系 · 活动的承担者 · 活动的实现方式</div>
+
+  <h3>企业战略四要素</h3>
+  <div class="chain">经营范围 · 资源配置 · 竞争优势 · 协同作用</div>
+  <table>
+    <tr><th>要素</th><th>一句话</th></tr>
+    <tr><td>经营范围</td><td>经营领域与业务边界，战略的基础要素</td></tr>
+    <tr><td>资源配置</td><td>人力、资金、物料、技术、信息等在各业务间的分配组合</td></tr>
+    <tr><td>竞争优势</td><td>难以模仿的相对优势；战略核心目标是建立和维持<strong>持久竞争优势</strong></td></tr>
+    <tr><td>协同作用</td><td>各业务、各环节配合产生的整体效益，“1+1&gt;2”</td></tr>
+  </table>
+
+  <h3>企业战略实质</h3>
+  <p>帮助企业建立和维持<strong>持久的竞争优势</strong>；是为实现宗旨目标确定的<strong>行动方向和资源配置纲要</strong>。</p>
+
+  <h3>MIS 与业务流程关系</h3>
+  <ul class="tight">
+    <li>MIS 以<strong>业务流程为导向</strong></li>
+    <li>MIS <strong>提升业务流程再造效率</strong></li>
+    <li>业务流程再造与信息系统建设<strong>往往并行</strong>，<strong>不是相互独立</strong></li>
+  </ul>
+
+  <div class="wrong">
+    <strong>易错：</strong>“业务流程再造与信息系统建设相互独立”是<strong>错</strong>的。二者相互支撑、往往并行。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch6">
+<div class="card">
+  <h2><span class="num">3</span>数据库技术</h2>
+
+  <table>
+    <tr><th>概念</th><th>关键点</th></tr>
+    <tr><td>DB 数据库</td><td>长期存储在计算机内、<strong>有组织、可共享</strong>的数据集合；冗余度小、独立性高、易扩展</td></tr>
+    <tr><td>DBMS 数据库管理系统</td><td>位于<strong>用户与操作系统之间</strong>的一层<strong>数据管理软件</strong>；提供数据定义、操纵、存取管理、安全性控制、并发控制</td></tr>
+    <tr><td>DBS 数据库系统</td><td>由 <strong>DB、DBMS、DBA、应用系统及用户</strong>共同组成的完整系统</td></tr>
+    <tr><td>NameNode 名称节点</td><td>HDFS <strong>主节点</strong>；管理文件系统命名空间、目录树、文件块与数据节点映射等<strong>元数据</strong>；<strong>本身不存储实际业务数据</strong></td></tr>
+    <tr><td>DataNode 数据节点</td><td>HDFS <strong>从节点</strong>；<strong>实际存储数据块</strong>；定期向 NameNode 汇报</td></tr>
+    <tr><td>数据存取最小单位</td><td><strong>记录</strong></td></tr>
+  </table>
+
+  <div class="chain">DB＝数据集合　|　DBMS＝管理软件　|　DBS＝完整系统</div>
+
+  <div class="wrong">
+    <strong>易错：</strong>NameNode <strong>不存实际业务数据</strong>，只管理元数据；DataNode 才实际存数据块。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch7">
+<div class="card">
+  <h2><span class="num">4</span>数据挖掘</h2>
+
+  <h3>定义</h3>
+  <p>从大量、不完全、有噪声、模糊、随机的数据中，提取<strong>隐含的、事先未知但潜在有用</strong>的信息和知识。</p>
+
+  <h3>常见方法</h3>
+  <div class="chain">关联规则 · 分类 · 聚类 · 预测 · 序列分析 · 时间序列</div>
+
+  <h3>一般步骤</h3>
+  <div class="chain">定义问题 → 建立挖掘库 → 准备数据 → 建立模型 → 评价模型 → 实施</div>
+
+  <h3>三大方法区分</h3>
+  <table>
+    <tr><th>方法</th><th>一句话</th><th>特征/算法</th></tr>
+    <tr><td>关联规则</td><td>发现项集之间的依存与关联关系</td><td><strong>购物篮分析</strong>；Apriori、FP-Growth</td></tr>
+    <tr><td>分类</td><td>根据<strong>已标注类别</strong>的样本训练模型，预测新样本类别</td><td><strong>有监督</strong>；邮件分类、信用评级、疾病判别</td></tr>
+    <tr><td>聚类</td><td>按相似性把对象归入不同簇，类内相似、类间相异</td><td><strong>无监督</strong>；K-means；客户细分、画像分群</td></tr>
+  </table>
+
+  <div class="wrong">
+    <strong>易错：</strong>分类＝<strong>有监督</strong>；聚类＝<strong>无监督</strong>。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch8">
+<div class="card">
+  <h2><span class="num">5</span>典型信息系统应用实例</h2>
+
+  <table>
+    <tr><th>系统</th><th>关键点</th></tr>
+    <tr><td>ERP</td><td>集成<strong>财务、生产、物流、人力</strong>，打通订单、计划、物料、库存、车间到销售全过程</td></tr>
+    <tr><td>SCM 供应链管理</td><td>对<strong>物流、资金流、信息流</strong>协同管理；供应商—制造商—分销商—零售商供需协同与库存调控</td></tr>
+    <tr><td>CRM</td><td>以<strong>客户数据</strong>为核心；客户画像、精准营销、智能客服、客户流失预警；改善企业与客户关系</td></tr>
+    <tr><td>业财税审一体化</td><td>发票<strong>OCR</strong>自动入账；<strong>税务规则引擎</strong>自动算税、批量申报；<strong>异常检测</strong>识别财务风险；<strong>审计机器人</strong>抽取凭证、生成审计底稿</td></tr>
+    <tr><td>大数据分析</td><td>推荐系统（<strong>协同过滤</strong>）、异常检测、客户流失预测、客户细分、疾病预测、情感分析</td></tr>
+    <tr><td>AI客服与推荐</td><td>智能客服<strong>优先应答、人工兜底</strong>；行为数据个性化推荐；实时风控拦截异常订单</td></tr>
+  </table>
+
+  <div class="wrong">
+    <strong>易错：</strong>“协同过滤推荐商品”属于大数据分析/推荐系统，<strong>不属于</strong>业财税审一体化。CRM 才是客户画像、流失预警。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch10">
+<div class="card">
+  <h2><span class="num">6</span>决策与决策支持系统</h2>
+
+  <h3>决策定义</h3>
+  <p>决策者为达到预期目的，分析主客观条件、考虑未来状态，从<strong>多种可行方案中优选合理方案</strong>的分析过程。</p>
+
+  <h3>决策按可控程度分</h3>
+  <div class="chain">结构化决策 · 半结构化决策 · 非结构化决策</div>
+
+  <h3>决策四阶段（Simon 模型）</h3>
+  <div class="chain">识别（情报活动）→ 设计（设计活动）→ 选择（选择活动）→ 实施（实施活动）</div>
+  <table>
+    <tr><th>阶段</th><th>内容</th></tr>
+    <tr><td>识别/情报</td><td>发现并界定问题或机会，明确决策目标</td></tr>
+    <tr><td>设计</td><td>拟定、分析各种可行方案</td></tr>
+    <tr><td>选择</td><td>评估比较并选定方案</td></tr>
+    <tr><td>实施</td><td>执行落地并跟踪反馈，必要时调整</td></tr>
+  </table>
+
+  <h3>DSS 决策支持系统</h3>
+  <ul class="tight">
+    <li>面向<strong>半结构化和非结构化</strong>决策问题</li>
+    <li>支持决策活动、具有智能作用的<strong>人机交互式</strong>信息系统</li>
+    <li>基础：<strong>管理科学、运筹学、控制论、行为科学</strong></li>
+    <li>提供数据背景、建立修改模型、评价优选方案</li>
+  </ul>
+
+  <div class="wrong">
+    <strong>易错：</strong>决策四阶段第二是<strong>设计</strong>，不是“定义”。DSS 主要支持<strong>半结构化和非结构化</strong>，不是只支持结构化。
+  </div>
+</div>
+  </div>
+
+  <div class="view" id="view-ch11">
+<div class="card">
+  <h2><span class="num">7</span>MIS 概念与典型系统</h2>
+
+  <h3>广义 MIS vs 狭义 MIS</h3>
+  <table>
+    <tr><th>概念</th><th>关键点</th></tr>
+    <tr><td>广义 MIS</td><td>用系统论创建，以<strong>计算机为信息处理载体、现代通信设备为基本传输工具</strong>，能为管理决策者提供信息服务的人机系统</td></tr>
+    <tr><td>狭义 MIS</td><td>由<strong>人和计算机</strong>组成，能进行数据的<strong>收集、传递、存储、加工、维护和使用</strong>；具有事务与数据处理、计划、预测、控制和辅助决策等功能</td></tr>
+  </table>
+
+  <h3>层次维系统</h3>
+  <div class="chain">TPS 事务处理系统 → MIS 管理信息系统 → DSS 决策支持系统 → ESS 高管支持系统</div>
+
+  <h3>ESS 高管支持系统</h3>
+  <ul class="tight">
+    <li>面向<strong>高层管理者</strong>，服务于企业最高层</li>
+    <li>从 MIS、DSS 获取<strong>汇总信息</strong></li>
+    <li>支持<strong>非程序化、半结构化/非结构化</strong>决策</li>
+  </ul>
+
+  <h3>典型系统发展脉络</h3>
+  <div class="chain">MRP → 闭环 MRP → MRP II → ERP → ERP II</div>
+
+  <table>
+    <tr><th>系统</th><th>关键点</th></tr>
+    <tr><td>MRP 物料需求计划</td><td>区分<strong>独立需求与相关需求</strong>，考虑产品结构、采用时间坐标，做到“<strong>在需要的时间提供需要的数量</strong>”；是 ERP 的前身</td></tr>
+    <tr><td>ERP 企业资源计划</td><td>在 MRP II 基础上，整合客户需求、企业内部活动与供应商制造资源，面向<strong>整个供应链</strong>、全面整合企业活动和资源</td></tr>
+    <tr><td>CRM 客户关系管理</td><td>以<strong>客户数据管理</strong>为核心，通过更优质服务保持客户，对营销销售流程全责管理，改善企业与客户关系</td></tr>
+  </table>
+
+  <div class="wrong">
+    <strong>易错：</strong>层次维系统顺序是 <strong>TPS → MIS → DSS → ESS</strong>，ESS 在最后，不是 DSS 前。MRP 是“按需供量”，ERP 才是“面向供应链整合”。
+  </div>
+</div>
+  </div>
+
+  <p class="footlink"><a href="exams/模拟卷一.html">→ 模拟卷一（选择·判断·填空·简答·案例）</a> ｜ <a href="https://github.com/rainyland/management-information-systems" target="_blank" rel="noopener">源码仓库</a></p>
+
+  <div class="footer">
+    管理信息系统 · 复习速记 ｜ 地址栏 <code>#ch1</code> … <code>#ch11</code> 可直接切换
+  </div>
+
+</div>
+<script>
+var CHAPTERS = [{id:'ch1', label:'第一章 计算机基础'},{id:'ch2', label:'第二·三章 企业与战略'},{id:'ch6', label:'第六章 数据库'},{id:'ch7', label:'第七章 数据挖掘'},{id:'ch8', label:'第八章 应用实例'},{id:'ch10', label:'第十章 决策'},{id:'ch11', label:'第十一章 MIS与系统'}];
+(function(){
+  var nav = document.getElementById('chapnav');
+  CHAPTERS.forEach(function(c){
+    var a = document.createElement('a');
+    a.setAttribute('data-view', c.id);
+    a.textContent = c.label;
+    nav.appendChild(a);
+  });
+  var r = document.createElement('a');
+  r.className = 'rand';
+  r.textContent = '🎲 随机一章';
+  r.href = 'javascript:void(0)';
+  r.addEventListener('click', function(){
+    var cur = (location.hash || '').replace('#','');
+    var pool = CHAPTERS.filter(function(c){ return c.id !== cur; });
+    var pick = pool[Math.floor(Math.random() * pool.length)] || CHAPTERS[0];
+    location.hash = pick.id;
+  });
+  nav.appendChild(r);
+})();
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){
+    v.classList.toggle('on', v.id === 'view-' + id);
+  });
+  document.querySelectorAll('.chapnav a[data-view]').forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('data-view') === id);
+  });
+  buildPager(id);
+}
+function buildPager(id){
+  var view = document.getElementById('view-' + id);
+  if (!view) return;
+  var old = view.querySelector('.pager');
+  if (old) old.remove();
+  var idx = CHAPTERS.map(function(c){ return c.id; }).indexOf(id);
+  if (idx < 0) return;
+  var prev = CHAPTERS[idx-1], next = CHAPTERS[idx+1];
+  var box = document.createElement('div');
+  box.className = 'pager';
+  box.innerHTML = (prev ? '<a href="#'+prev.id+'">← '+prev.label+'</a>' : '<span>已是第一章</span>')
+                + (next ? '<a href="#'+next.id+'">'+next.label+' →</a>' : '<span>后续章节待补</span>');
+  view.appendChild(box);
+}
+function route(){
+  var h = (location.hash || '').replace('#','');
+  var ids = CHAPTERS.map(function(c){ return c.id; });
+  if (ids.indexOf(h) < 0) h = ids[0];
+  showView(h);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('DOMContentLoaded', route);
+window.addEventListener('hashchange', route);
+</script>
+</body>
+</html>
