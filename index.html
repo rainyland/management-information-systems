@@ -376,12 +376,6 @@
 var CHAPTERS = [{id:'ch1', label:'第一章 计算机基础'},{id:'ch2', label:'第二·三章 企业与战略'},{id:'ch6', label:'第六章 数据库'},{id:'ch7', label:'第七章 数据挖掘'},{id:'ch8', label:'第八章 应用实例'},{id:'ch10', label:'第十章 决策'},{id:'ch11', label:'第十一章 MIS与系统'}];
 (function(){
   var nav = document.getElementById('chapnav');
-  CHAPTERS.forEach(function(c){
-    var a = document.createElement('a');
-    a.setAttribute('data-view', c.id);
-    a.textContent = c.label;
-    nav.appendChild(a);
-  });
   var r = document.createElement('a');
   r.className = 'rand';
   r.textContent = '🎲 随机一章';
