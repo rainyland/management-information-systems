@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模拟卷一 · 个人复盘</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --blue:#2563eb;
+    --blue-bg:#eff6ff;
+    --red:#dc2626;
+    --red-bg:#fef2f2;
+    --green:#059669;
+    --green-bg:#ecfdf5;
+    --amber:#b45309;
+    --amber-bg:#fffbeb;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    line-height:1.7;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px;}
+  header{
+    background:linear-gradient(135deg,#1d4ed8,#2563eb);
+    color:#fff;
+    border-radius:16px;
+    padding:26px 24px;
+    margin-bottom:18px;
+    box-shadow:0 8px 24px rgba(37,99,235,.18);
+  }
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.5px;}
+  header p{margin:0;opacity:.92;font-size:14px;}
+  .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    padding:2px 10px;
+    border-radius:999px;
+    font-size:12px;
+    margin-right:6px;
+    margin-top:8px;
+  }
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin:16px 0 18px;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 10px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+  }
+  .stat .label{font-size:12px;color:var(--muted);}
+  .stat .value{font-size:17px;font-weight:800;color:var(--blue);margin-top:2px;}
+  .stat .sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 18px 14px;
+    margin:16px 0;
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+  }
+  .card h2{
+    margin:0 0 12px;
+    font-size:18px;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2 .num{
+    display:inline-flex;
+    width:26px;height:26px;
+    align-items:center;justify-content:center;
+    background:var(--blue-bg);
+    color:var(--blue);
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+  }
+  h3{font-size:15px;margin:14px 0 8px;color:#111827;}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 12px;
+    font-size:14px;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th{background:#f9fafb;font-weight:600;white-space:nowrap;}
+
+  .wrong{
+    background:var(--red-bg);
+    border:1px solid #fecaca;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:10px 0;
+  }
+  .wrong strong{color:var(--red);}
+
+  .good{
+    background:var(--green-bg);
+    border:1px solid #a7f3d0;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:10px 0;
+  }
+  .good strong{color:var(--green);}
+
+  .amber{
+    background:var(--amber-bg);
+    border:1px solid #fde68a;
+    border-left:4px solid #f59e0b;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:10px 0;
+  }
+
+  .chain{
+    background:#f8fafc;
+    border:1px dashed #cbd5e1;
+    border-radius:10px;
+    padding:10px 12px;
+    font-weight:600;
+    margin:8px 0;
+  }
+
+  ul.tight{margin:6px 0 10px;padding-left:20px;}
+  ul.tight li{margin:5px 0;}
+
+  .kbd{
+    display:inline-block;
+    background:#f3f4f6;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    padding:0 6px;
+    font-size:13px;
+    font-weight:700;
+    color:#111827;
+  }
+
+  .footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:26px;
+  }
+
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;padding:0;}
+    header{box-shadow:none;background:#1d4ed8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card,.wrong,.good,.amber{break-inside:avoid;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>模拟卷一 · 个人复盘</h1>
+  <p>只讲你的实际作答情况：哪里稳、哪里丢分、考前最后盯什么</p>
+  <div>
+    <span class="badge">单选 15</span>
+    <span class="badge">多选 5</span>
+    <span class="badge">判断 10</span>
+    <span class="badge">填空 10</span>
+    <span class="badge">简答 4</span>
+  </div>
+</header>
+
+<!-- 概览 -->
+<div class="stats">
+  <div class="stat">
+    <div class="label">单项选择</div>
+    <div class="value">13 / 15</div>
+    <div class="sub">首答错1题</div>
+  </div>
+  <div class="stat">
+    <div class="label">多项选择</div>
+    <div class="value">4 / 5</div>
+    <div class="sub">首答漏选1题</div>
+  </div>
+  <div class="stat">
+    <div class="label">判断题</div>
+    <div class="value">9 / 10</div>
+    <div class="sub">首答错1题</div>
+  </div>
+  <div class="stat">
+    <div class="label">填空题</div>
+    <div class="value">约 5 / 10</div>
+    <div class="sub">主要失分区</div>
+  </div>
+  <div class="stat">
+    <div class="label">简答题</div>
+    <div class="value">4 / 4</div>
+    <div class="sub">补齐后全过</div>
+  </div>
+</div>
+
+<!-- 整体 -->
+<div class="card">
+  <h2><span class="num">1</span>整体情况</h2>
+  <p>你<strong>首答正确率已经不低</strong>，而且每次纠正后都能马上复述过关，说明不是没理解，主要是：</p>
+  <ul class="tight">
+    <li><strong>标准词没锁死</strong>（填空最容易丢分）</li>
+    <li><strong>简答展开不够</strong>（习惯只写名词，不写内容）</li>
+    <li><strong>多选容易漏“同属优点”的选项</strong></li>
+    <li><strong>判断题对绝对化表述不够警惕</strong></li>
+  </ul>
+</div>
+
+<!-- 分题型 -->
+<div class="card">
+  <h2><span class="num">2</span>按题型看你的情况</h2>
+
+  <h3>① 单项选择题：稳</h3>
+  <div class="good">
+    <strong>强项：</strong>CPU组成、RAM/ROM、边缘计算、业务流程、战略要素、DSS、MRP 都答得准。
+  </div>
+  <div class="wrong">
+    <strong>唯一首答错题（第11题）：</strong>HDFS管元数据的节点，你答了 SecondaryNameNode，正确是 <strong>NameNode</strong>。<br>
+    记住：<strong>NameNode管元数据；DataNode存数据块；SecondaryNameNode只是辅助合并检查点。</strong>
+  </div>
+
+  <h3>② 多项选择题：基本稳，但容易漏选</h3>
+  <div class="wrong">
+    <strong>第16题：</strong>边缘计算特点，你答 ABC，漏了 <strong>D 本地处理有利于隐私保护</strong>。<br>
+    多选里遇到“边缘计算特点/优势”这种，四项常全选。
+  </div>
+
+  <h3>③ 判断题：稳，只栽在“绝对化表述”</h3>
+  <div class="wrong">
+    <strong>第21题：</strong>“摩尔定律是物理学定律，所以永远不会失效。”你答“对”。<br>
+    错。摩尔定律是<strong>经验规律/产业预测</strong>，不是物理学定律，也不会永远有效。<br>
+    看到“永远”“一定”“完全”先警惕。
+  </div>
+
+  <h3>④ 填空题：你的最大失分区</h3>
+  <table>
+    <tr><th>题目考点</th><th>你的首答</th><th>标准答案</th></tr>
+    <tr><td>CPU组成</td><td>运算器、存储器 ❌</td><td><strong>运算器、控制器</strong></td></tr>
+    <tr><td>冯·诺依曼核心思想</td><td>程序数据 / 存储数据 ❌</td><td><strong>存储程序</strong></td></tr>
+    <tr><td>企业战略四要素</td><td>不知道 / 重复填竞争优势 ❌</td><td><strong>经营范围、资源配置、竞争优势、协同作用</strong></td></tr>
+    <tr><td>业务流程四要素</td><td>不知道 ❌</td><td><strong>活动、活动间逻辑关系、活动的承担者、活动的实现方式</strong></td></tr>
+    <tr><td>购物篮分析方法</td><td>关联分析 ⚠️</td><td><strong>关联规则</strong></td></tr>
+    <tr><td>典型系统发展脉络</td><td>不知道 ❌</td><td><strong>MRP → 闭环MRP → MRPⅡ → ERP → ERPⅡ</strong></td></tr>
+  </table>
+  <div class="amber">
+    你的填空问题很明确：<strong>不是不理解，是标准词没背死、搭配顺序容易混。</strong>
+  </div>
+
+  <h3>⑤ 简答题：方向对，但首答太薄</h3>
+  <div class="wrong">
+    <strong>第41题：</strong>五大部件，首答只写名称，漏“主要功能”。<br>
+    <strong>第42题：</strong>广义/狭义MIS，首答“不知道”。<br>
+    <strong>第43题：</strong>分类vs聚类，首答只写“有监督/无监督”，漏标签、相似性、例子。<br>
+    <strong>第44题：</strong>决策四阶段，首答只写四个词，漏每阶段内容。
+  </div>
+  <div class="good">
+    后来补齐后都能复述，说明<strong>简答不是不会，是习惯性只写关键词</strong>。<br>
+    考试时按：<strong>名词/顺序 + 一句解释 + 例子/关键词</strong> 写。
+  </div>
+</div>
+
+<!-- 错点清单 -->
+<div class="card">
+  <h2><span class="num">3</span>考前最该盯的 8 条错点</h2>
+  <ul class="tight">
+    <li><strong>NameNode管元数据，DataNode存数据块</strong>（不是SecondaryNameNode）</li>
+    <li><strong>边缘计算优点：就近、降时延、减带宽、保护隐私</strong>（四项全）</li>
+    <li><strong>摩尔定律是经验规律，不是物理学定律</strong></li>
+    <li><strong>CPU = 运算器 + 控制器</strong></li>
+    <li><strong>冯·诺依曼核心思想 = 存储程序</strong></li>
+    <li><strong>战略四要素：经营范围、资源配置、竞争优势、协同作用</strong></li>
+    <li><strong>流程四要素：活动、逻辑关系、承担者、实现方式</strong></li>
+    <li><strong>购物篮分析 = 关联规则；发展脉络到 MRPⅡ</strong></li>
+  </ul>
+</div>
+
+<!-- 强项 -->
+<div class="card">
+  <h2><span class="num">4</span>你已经很稳的强项</h2>
+  <div class="good">
+    <ul class="tight">
+      <li>RAM / ROM 断电区别</li>
+      <li>五大部件、控制器不运算</li>
+      <li>边缘计算与云计算互补</li>
+      <li>业务流程与MIS并行、不独立</li>
+      <li>DBS组成</li>
+      <li>分类有监督、聚类无监督</li>
+      <li>决策四阶段顺序</li>
+      <li>DSS支持半结构化和非结构化</li>
+      <li>ERP / SCM / CRM 区分</li>
+      <li>MRP按需供量</li>
+    </ul>
+    <strong>这些不用再花大时间，考前扫一眼即可。</strong>
+  </div>
+</div>
+
+<!-- 总结 -->
+<div class="card">
+  <h2><span class="num">5</span>一句话总结</h2>
+  <div class="chain">
+    你的理解没问题，卷子已经能过；丢分主要丢在“标准词没锁死”和“简答不展开”。
+  </div>
+  <p>接下来优先背：<strong>填空标准词 + 8条错点</strong>；简答练“每个点补一句解释”。</p>
+</div>
+
+<div class="footer">
+  模拟卷一 · 个人复盘 ｜ <a href="模拟卷一.html" style="color:#2563eb;text-decoration:none">← 回到卷一题目</a> ｜ <a href="../index.html" style="color:#2563eb;text-decoration:none">考点速记</a>
+</div>
+
+</div>
+</body>
+</html>
