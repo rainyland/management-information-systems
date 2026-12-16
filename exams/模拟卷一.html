@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理信息系统 · 模拟卷一</title>
+<style>
+:root{--blue:#2563eb;--pale:#eff6ff;--line:#e5e7eb;--muted:#6b7280;--ink:#1f2937;--red:#dc2626;--green:#059669}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+h1{text-align:center;font-size:22px;margin:0 0 6px;letter-spacing:1px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0;margin-bottom:22px}
+h2{font-size:16px;color:var(--blue);margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pale)}
+h2 span{font-weight:400;color:var(--muted);font-size:13px}
+ol.q{padding-left:26px;margin:0}
+ol.q>li{margin:12px 0}
+.opts{margin:4px 0 0;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+.opts li{min-width:44%}
+.tf{margin:6px 0}
+.blank{display:inline-block;min-width:110px;border-bottom:1px solid #9ca3af;height:1em;vertical-align:-2px}
+details{margin-top:26px;background:var(--pale);border:1px solid #bfdbfe;border-radius:12px;padding:12px 18px}
+details summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.ans{margin-top:12px;font-size:14px}
+.ans h3{font-size:14px;margin:14px 0 6px;color:var(--ink)}
+.ans p{margin:4px 0}
+.ans b{color:var(--red)}
+.ans .k{color:var(--green);font-weight:600}
+.tip{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:6px;margin:10px 0;font-size:13.5px}
+.nav{text-align:center;margin:18px 0 0;font-size:13px}
+.nav a{color:var(--blue);text-decoration:none;border-bottom:1px dashed var(--blue)}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .paper{border:0;box-shadow:none;padding:0}
+  details{page-break-before:always}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="paper">
+
+<h1>管理信息系统 · 模拟卷一</h1>
+<p class="sub">范围：计算机基础 / 02·03 章 / 06 章 / 07 章 / 08 章 / 10 章 / 11 章</p>
+<div class="meta"><span>满分 100 分</span><span>建议用时 60 分钟</span><span>单选30 · 多选15 · 判断10 · 填空10 · 简答20 · 案例15</span></div>
+
+<h2>一、单项选择题 <span>（15 小题，每题 2 分，共 30 分）</span></h2>
+<ol class="q">
+<li>摩尔定律指出，集成电路上可容纳的晶体管数目大约每（　）翻一番。
+  <ul class="opts"><li>A. 6 个月</li><li>B. 12 个月</li><li>C. 18～24 个月</li><li>D. 36 个月</li></ul></li>
+<li>下列不属于计算机五大部件的是（　）。
+  <ul class="opts"><li>A. 运算器</li><li>B. 控制器</li><li>C. 存储器</li><li>D. 操作系统</li></ul></li>
+<li>中央处理器（CPU）由（　）组成。
+  <ul class="opts"><li>A. 运算器和控制器</li><li>B. 控制器和存储器</li><li>C. 运算器和内存</li><li>D. 存储器和输入设备</li></ul></li>
+<li>关于控制器，说法正确的是（　）。
+  <ul class="opts"><li>A. 负责算术运算和逻辑运算</li><li>B. 取指令、译码并发出控制信号，本身不进行运算</li><li>C. 长期保存程序和数据</li><li>D. 把结果输出到显示器</li></ul></li>
+<li>下列存储器中，断电后所存信息会丢失的是（　）。
+  <ul class="opts"><li>A. RAM</li><li>B. ROM</li><li>C. 硬盘</li><li>D. U 盘</li></ul></li>
+<li>边缘计算最突出的优势是（　）。
+  <ul class="opts"><li>A. 算力一定强于云计算中心</li><li>B. 就近处理，降低时延、减轻带宽压力</li><li>C. 可以完全取代云计算</li><li>D. 只适合非实时的大规模计算</li></ul></li>
+<li>业务流程的构成要素不包括（　）。
+  <ul class="opts"><li>A. 活动</li><li>B. 活动间的逻辑关系</li><li>C. 活动的承担者</li><li>D. 企业的资金流</li></ul></li>
+<li>企业战略的构成要素不包括（　）。
+  <ul class="opts"><li>A. 经营范围</li><li>B. 资源配置</li><li>C. 组织结构图</li><li>D. 协同作用</li></ul></li>
+<li>企业战略的实质是（　）。
+  <ul class="opts"><li>A. 提高员工满意度</li><li>B. 建立和维持持久的竞争优势</li><li>C. 扩大企业规模</li><li>D. 降低生产成本</li></ul></li>
+<li>数据库系统（DBS）的组成是（　）。
+  <ul class="opts"><li>A. 仅指数据库中的数据</li><li>B. 仅指数据库管理系统</li><li>C. DB、DBMS、DBA、应用系统及用户</li><li>D. 数据库与应用程序</li></ul></li>
+<li>HDFS 中负责管理文件系统命名空间、目录树与数据块映射等元数据的是（　）。
+  <ul class="opts"><li>A. NameNode</li><li>B. DataNode</li><li>C. SecondaryNameNode</li><li>D. Client</li></ul></li>
+<li>下列数据挖掘方法中，属于有监督学习的是（　）。
+  <ul class="opts"><li>A. 聚类</li><li>B. 分类</li><li>C. 关联规则</li><li>D. 序列分析</li></ul></li>
+<li>按西蒙模型，决策过程的第二个阶段是（　）。
+  <ul class="opts"><li>A. 识别</li><li>B. 设计</li><li>C. 选择</li><li>D. 实施</li></ul></li>
+<li>决策支持系统（DSS）主要支持（　）决策问题。
+  <ul class="opts"><li>A. 只支持结构化</li><li>B. 只支持非结构化</li><li>C. 半结构化和非结构化</li><li>D. 只支持程序化</li></ul></li>
+<li>MRP 的核心思想是（　）。
+  <ul class="opts"><li>A. 尽可能多地备库存</li><li>B. 在需要的时间提供需要的数量</li><li>C. 面向整个供应链整合资源</li><li>D. 以客户数据管理为核心</li></ul></li>
+</ol>
+
+<h2>二、多项选择题 <span>（5 小题，每题 3 分，共 15 分；多选、少选、错选均不得分）</span></h2>
+<ol class="q">
+<li>边缘计算的特点包括（　）。
+  <ul class="opts"><li>A. 在靠近数据源的一侧就近处理</li><li>B. 降低传输时延</li><li>C. 减少回传带宽压力</li><li>D. 使数据在本地处理，有利于隐私保护</li></ul></li>
+<li>企业战略的构成要素包括（　）。
+  <ul class="opts"><li>A. 经营范围</li><li>B. 资源配置</li><li>C. 竞争优势</li><li>D. 协同作用</li></ul></li>
+<li>常见的数据挖掘方法包括（　）。
+  <ul class="opts"><li>A. 关联规则</li><li>B. 分类</li><li>C. 聚类</li><li>D. 编译原理</li></ul></li>
+<li>决策按可控程度可分为（　）。
+  <ul class="opts"><li>A. 结构化决策</li><li>B. 半结构化决策</li><li>C. 非结构化决策</li><li>D. 程序化决策与非程序化决策之外的随机决策</li></ul></li>
+<li>DSS 的理论基础包括（　）。
+  <ul class="opts"><li>A. 管理科学</li><li>B. 运筹学</li><li>C. 控制论</li><li>D. 行为科学</li></ul></li>
+</ol>
+
+<h2>三、判断题 <span>（10 小题，每题 1 分，共 10 分；正确打 √，错误打 ×）</span></h2>
+<ol class="q">
+<li class="tf">摩尔定律是物理学定律，所以永远不会失效。（　）</li>
+<li class="tf">控制器本身可以进行算术运算和逻辑运算。（　）</li>
+<li class="tf">内存中的 RAM 断电后信息会丢失，ROM 断电后信息仍保留。（　）</li>
+<li class="tf">边缘计算的发展会逐步替代云计算。（　）</li>
+<li class="tf">业务流程再造与信息系统建设相互独立、互不影响。（　）</li>
+<li class="tf">数据库系统由 DB、DBMS、DBA、应用系统及用户共同组成。（　）</li>
+<li class="tf">HDFS 的 NameNode 负责存储实际的数据块。（　）</li>
+<li class="tf">聚类分析属于无监督学习，不需要预先给定类别标签。（　）</li>
+<li class="tf">决策四阶段的顺序是：识别 → 设计 → 选择 → 实施。（　）</li>
+<li class="tf">CRM 以客户数据管理为核心，通过更优质的服务保持客户。（　）</li>
+</ol>
+
+<h2>四、填空题 <span>（10 小题，每题 1 分，共 10 分）</span></h2>
+<ol class="q">
+<li>摩尔定律：集成电路上可容纳的晶体管数目约每 <span class="blank"></span> 个月翻一番。</li>
+<li>CPU 由 <span class="blank"></span> 和 <span class="blank"></span> 两部分组成。</li>
+<li>存储器分为 <span class="blank"></span> 和 <span class="blank"></span> 两类。</li>
+<li>冯·诺依曼体系结构的核心思想是 <span class="blank"></span> ，即程序和数据以二进制形式存放在同一存储器中。</li>
+<li>企业战略四要素：经营范围、<span class="blank"></span>、竞争优势、<span class="blank"></span>。</li>
+<li>业务流程四要素：活动、活动间的逻辑关系、<span class="blank"></span>、<span class="blank"></span>。</li>
+<li>数据库中数据存取的最小单位是 <span class="blank"></span>。</li>
+<li>数据挖掘中，用于发现项集之间依存关系、典型应用是购物篮分析的方法是 <span class="blank"></span>。</li>
+<li>决策四阶段：识别、<span class="blank"></span>、选择、<span class="blank"></span>。</li>
+<li>典型系统发展脉络：MRP → 闭环 MRP → <span class="blank"></span> → ERP → ERP Ⅱ。</li>
+</ol>
+
+<h2>五、简答题 <span>（4 小题，每题 5 分，共 20 分）</span></h2>
+<ol class="q">
+<li>简述计算机五大部件及其主要功能。</li>
+<li>简述广义管理信息系统与狭义管理信息系统的区别。</li>
+<li>比较分类与聚类的主要区别。</li>
+<li>简述 MRP、ERP、CRM 各自解决的核心问题。</li>
+</ol>
+
+<h2>六、案例分析题 <span>（1 题，共 15 分）</span></h2>
+<p>某连锁零售企业有 60 家门店。各门店自行用 Excel 记录进货与销售，总部月底汇总一次；常出现同一商品这家店断货、那家店积压；会员信息只在办卡时登记，此后几乎不用；总部做促销决策主要凭经验，事后才知道效果。</p>
+<p>（1）从信息系统的角度指出该企业存在的主要问题。（5 分）<br>
+（2）请分别说明 ERP、CRM 与数据挖掘能帮它解决什么。（6 分）<br>
+（3）用决策四阶段说明该企业应如何推进这次信息化改造。（4 分）</p>
+
+<details>
+<summary>点击展开：参考答案与解析</summary>
+<div class="ans">
+
+<h3>一、单项选择题（15×2＝30）</h3>
+<p>1 <span class="k">C</span>　2 <span class="k">D</span>　3 <span class="k">A</span>　4 <span class="k">B</span>　5 <span class="k">A</span>　6 <span class="k">B</span>　7 <span class="k">D</span>　8 <span class="k">C</span>　9 <span class="k">B</span>　10 <span class="k">C</span>　11 <span class="k">A</span>　12 <span class="k">B</span>　13 <span class="k">B</span>　14 <span class="k">C</span>　15 <span class="k">B</span></p>
+<p><b>解析要点：</b>第 2 题操作系统是<b>系统软件</b>，不在硬件五大部件内；第 7 题“资金流”是业务流程中流动的对象，不是流程的构成要素；第 8 题“组织结构图”属于组织设计，不是战略四要素；第 15 题 C 是 ERP 的描述、D 是 CRM 的描述。</p>
+
+<h3>二、多项选择题（5×3＝15）</h3>
+<p>1 <span class="k">ABCD</span>　2 <span class="k">ABCD</span>　3 <span class="k">ABC</span>　4 <span class="k">ABC</span>　5 <span class="k">ABCD</span></p>
+<p><b>解析：</b>第 3 题 D“编译原理”是计算机专业课，不是数据挖掘方法；第 4 题 D 是凑项。</p>
+
+<h3>三、判断题（10×1＝10）</h3>
+<p>1 <b>×</b>（是经验规律与产业预测，受物理极限、散热与成本制约，节奏已放缓）　2 <b>×</b>（控制器只发号施令，运算是运算器的活）　3 <b>√</b>　4 <b>×</b>（二者互补，云做集中大规模与非实时任务）　5 <b>×</b>（二者相互支撑、往往并行）　6 <b>√</b>　7 <b>×</b>（NameNode 只存元数据，DataNode 存数据块）　8 <b>√</b>　9 <b>√</b>　10 <b>√</b></p>
+
+<h3>四、填空题（10×1＝10）</h3>
+<p>1 <span class="k">18～24</span>　2 <span class="k">运算器、控制器</span>　3 <span class="k">内存（主存）、外存（辅存）</span>　4 <span class="k">存储程序</span>　5 <span class="k">资源配置、协同作用</span>　6 <span class="k">活动的承担者、活动的实现方式</span>　7 <span class="k">记录</span>　8 <span class="k">关联规则</span>　9 <span class="k">设计、实施</span>　10 <span class="k">MRP Ⅱ</span></p>
+<p class="tip">填空第 3、6 题若把两空写反，按错处理；考试时按“先主后辅”“先承担者后实现方式”的顺序写。</p>
+
+<h3>五、简答题（4×5＝20）参考答案</h3>
+<p><b>1. 五大部件：</b>①运算器——完成算术与逻辑运算；②控制器——取指令、译码、发控制信号，指挥协调各部件（运算器＋控制器＝CPU）；③存储器——存放程序与数据，分内存与外存；④输入设备——把外部信息送入计算机；⑤输出设备——把处理结果送出。冯·诺依曼体系还强调二进制与“存储程序”。</p>
+<p><b>2. 广义 vs 狭义：</b>广义 MIS 是用系统论方法建立、以计算机为信息处理载体、以现代通信设备为传输工具、能为管理决策者提供信息服务的人机系统，是一类系统的<b>总称</b>（含 TPS、MIS、DSS、ESS 等）；狭义 MIS 指由人和计算机组成、能进行数据收集、传递、存储、加工、维护和使用，具备事务处理、计划、预测、控制与辅助决策功能的<b>具体系统</b>，主要面向中层、处理结构化问题、输出报表。</p>
+<p><b>3. 分类 vs 聚类：</b>分类是<b>有监督</b>，训练样本的类别标签已知，目标是学习模型预测新样本类别，结果可与真实标签比对（准确率等）；聚类是<b>无监督</b>，无标签，按相似性（距离）把样本划分为若干簇，使簇内相似、簇间相异，结果无标准答案，看紧密度与业务可解释性。算法上分类常用决策树、贝叶斯、SVM、KNN，聚类常用 K-means、层次聚类、DBSCAN。</p>
+<p><b>4. MRP／ERP／CRM：</b>MRP 解决“<b>要什么料、要多少、什么时候要</b>”，依据主生产计划、物料清单与库存，区分独立需求与相关需求，做到在需要的时间提供需要的数量；ERP 在 MRP Ⅱ 基础上把范围扩展到<b>整个供应链</b>，整合财务、生产、物流、人力与供应商资源，实现物流、资金流、信息流合一；CRM 以<b>客户数据</b>为核心，管理营销—销售—服务全流程，做客户画像、精准营销与流失预警，改善客户关系。</p>
+
+<h3>六、案例分析（15 分）</h3>
+<p><b>（1）主要问题（5 分）：</b>①<b>信息孤岛</b>——各门店各用一套 Excel，编码与口径不统一，数据无法汇总共享；②<b>库存信息不透明</b>——总部看不到实时库存，导致断货与积压并存，库存周转差；③<b>客户数据沉睡</b>——会员信息只登记不使用，缺乏客户画像，无法精准营销；④<b>决策滞后、靠经验</b>——月度汇总使信息严重滞后，缺少数据支撑，促销效果无法事前评估。</p>
+<p><b>（2）三类系统的作用（6 分）：</b>①<b>ERP</b>：统一物料与商品编码，把采购、库存、销售、财务集成到一套系统，总部实时掌握各店库存，支持调拨与补货，实现三流合一；②<b>CRM</b>：整合会员交易与行为数据，建立客户画像，支持分级权益、精准营销与流失预警；③<b>数据挖掘</b>：用关联规则做购物篮分析（组合陈列、捆绑促销），用聚类做客户分群，用分类预测流失或促销响应，把“凭经验”变为“看数据”。</p>
+<p><b>（3）决策四阶段（4 分）：</b>①<b>识别</b>——界定问题是库存与客户信息不通、决策滞后，明确目标（提升周转与营销转化）；②<b>设计</b>——拟定方案（先做流程与编码标准化、分店试点、再全公司推广），评估投入与风险；③<b>选择</b>——比较方案，选定 ERP 打底 + CRM 并行 + 数据挖掘试点的组合；④<b>实施</b>——分阶段上线，配套流程再造、主数据治理与培训，用周转率、缺货率、会员复购率等指标跟踪反馈并调整。</p>
+<p class="tip">案例题拿分关键：每个问题都<b>先点系统名、再说解决什么、最后落到指标</b>；只写“上 ERP 就好了”最多给一半分。</p>
+
+</div>
+</details>
+
+<p class="nav"><a href="../index.html">← 回到考点速记</a></p>
+</div>
+</div>
+</body>
+</html>
