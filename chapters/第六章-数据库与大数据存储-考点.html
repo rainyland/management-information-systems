@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六章 数据库 · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch6">← 管理信息系统总目录</a></div>
+<h1>第六章 数据库与大数据存储</h1>
+<p class="small">考点：DB · DBMS · DBS 三者关系 ｜ 名称节点 · 数据节点（HDFS）</p>
+
+<div class="box">
+<h2>一、DB、DBMS、DBS 到底谁包含谁</h2>
+<table>
+<tr><th>缩写</th><th>全称</th><th>含义</th><th>类比</th></tr>
+<tr><td><b>DB</b></td><td>Database 数据库</td><td>按一定数据模型组织、长期存储在计算机内、<b>冗余小、共享性高、独立性强</b>的数据集合</td><td>仓库里的货</td></tr>
+<tr><td><b>DBMS</b></td><td>Database Management System 数据库管理系统</td><td>位于用户与操作系统之间的<b>系统软件</b>，负责定义、操纵、控制、维护数据库</td><td>仓库管理员</td></tr>
+<tr><td><b>DBS</b></td><td>Database System 数据库系统</td><td>引入数据库之后的整个计算机系统 = <b>数据库 + DBMS + 应用程序 + DBA + 用户 + 硬件</b></td><td>整个仓库加管理体系</td></tr>
+</table>
+
+<div class="tip"><b>包含关系</b>：<b>DBS ⊃ { DB, DBMS, 应用程序, DBA, 用户, 支撑环境 }</b>。<br>也就是说：数据库系统<b>包括</b>数据库和数据库管理系统，但 DB 与 DBMS 之间不是包含关系，而是“被管理”与“管理”的关系。</div>
+
+<h3>DBMS 的主要功能</h3>
+<ul>
+<li><b>数据定义（DDL）</b>：定义表、字段、约束、视图；</li>
+<li><b>数据操纵（DML）</b>：查询、插入、修改、删除；</li>
+<li><b>数据控制（DCL）</b>：安全性、完整性、并发控制、故障恢复（事务的 ACID）；</li>
+<li><b>数据库的建立与维护</b>：装载、转储、恢复、性能监控、重组。</li>
+</ul>
+
+<div class="wrong"><b>易错：</b>①把 DBMS 说成“数据库”，把 DBS 说成“数据库管理系统”；②漏掉 DBA 与应用程序——DBS 是<b>整个系统</b>，不止一个文件。</div>
+</div>
+
+<div class="box">
+<h2>二、数据库的三个基本特点（常考）</h2>
+<ul>
+<li><b>数据结构化</b>：数据按统一模型组织，整体结构化而非仅记录内部结构化；</li>
+<li><b>数据共享性高、冗余度低</b>：面向整个组织组织数据，一处存储多处使用；</li>
+<li><b>数据独立性高</b>：物理独立性（存储方式变、逻辑结构不变）与逻辑独立性（逻辑结构变、应用程序不变）。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>三、名称节点与数据节点（HDFS）</h2>
+<p><b>背景</b>：大数据场景下单机存不下、也来不及，分布式文件系统采用<b>“主—从（Master—Slave）”</b>架构，把文件切成数据块分散存放，用元数据记录“哪一块在哪”。HDFS 就是典型代表。</p>
+
+<table>
+<tr><th>角色</th><th>存什么</th><th>不存什么</th><th>作用</th></tr>
+<tr><td><b>名称节点 NameNode</b></td><td>元数据：文件目录树、文件名、权限、<b>数据块与数据节点的映射关系</b></td><td><b>不存实际数据内容</b></td><td>全局“总目录 / 索引”，客户端先问它“文件在哪”</td></tr>
+<tr><td><b>数据节点 DataNode</b></td><td><b>真实的数据块</b>（默认一块 128 MB，默认 3 副本）</td><td>不维护全局目录</td><td>实际读写数据，定期向 NameNode 发送<b>心跳</b>与块报告</td></tr>
+</table>
+
+<ul>
+<li><b>副本机制</b>：每块默认存 3 份、分布在不同节点/机架，某节点宕机数据不丢——这是“廉价硬件堆可靠存储”的关键。</li>
+<li><b>SecondaryNameNode</b>：辅助角色，定期合并镜像文件与编辑日志，<b>不是</b> NameNode 的热备份。</li>
+<li><b>单点问题</b>：NameNode 是全局唯一入口，一旦故障整个集群不可用，因此生产环境需做高可用（HA）。</li>
+</ul>
+
+<div class="tip"><b>一句话记法</b>：<b>名称节点管“目录”，数据节点管“内容”；NameNode 一挂，全集群瞎；副本三份，机器坏一台不慌。</b></div>
+<div class="wrong"><b>易错：</b>①认为 NameNode 也存数据；②认为副本越多越好（副本多则存储成本与写入开销上升）；③把 NameNode 与 SecondaryNameNode 当成主备关系。</div>
+</div>
+  <div class="pager"><a href="第三章-企业战略-考点.html">← 第三章 企业战略</a><a href="第七章-数据挖掘-考点.html">第七章 数据挖掘 →</a></div>
+</div>
+</body>
+</html>
