@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三章 企业战略 · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch3">← 管理信息系统总目录</a></div>
+<h1>第三章 企业战略</h1>
+<p class="small">考点：企业战略四要素 —— 经营范围 · 资源配置 · 竞争优势 · 协同作用（重点章）</p>
+
+<div class="box">
+<h2>一、企业战略与信息系统战略</h2>
+<p><b>企业战略</b>：企业为获得并保持竞争优势，在较长时期内对发展方向、目标与资源配置所做的全局性谋划。</p>
+<p><b>信息系统战略</b>：企业的信息系统建设方向与计划，必须<b>服从并支撑</b>企业战略，而不是为技术而技术。</p>
+<div class="tip">三层关系：<b>企业战略 → 信息系统战略 → 具体系统（ERP/CRM/DSS）建设</b>。顺序不可颠倒，颠倒就是“先买软件再找工作”。</div>
+</div>
+
+<div class="box">
+<h2>二、企业战略的四个构成要素</h2>
+
+<h3>1. 经营范围（Scope）</h3>
+<ul>
+<li><b>含义</b>：企业从事经营活动的<b>领域与边界</b>——做什么产品、进哪些市场、服务哪类客户。</li>
+<li><b>要回答</b>：我们的业务是什么？边界在哪里？什么不做？</li>
+<li><b>信息化落点</b>：决定系统覆盖面（单厂单店 / 多组织多业态 / 跨国多币种）与业务规则复杂度。</li>
+</ul>
+
+<h3>2. 资源配置（Resource Deployment）</h3>
+<ul>
+<li><b>含义</b>：企业将人、财、物、信息、技术等资源在<b>不同业务、不同环节之间分配的水平与模式</b>。</li>
+<li><b>要回答</b>：把有限资源投到哪儿？投多少？</li>
+<li><b>信息化落点</b>：预算、资金、产能、人力在系统内如何分配与监控；ERP 本身就是资源配置的载体。</li>
+</ul>
+
+<h3>3. 竞争优势（Competitive Advantage）</h3>
+<ul>
+<li><b>含义</b>：企业相对于竞争对手所拥有的、能带来<b>高于行业平均利润</b>的优势地位。</li>
+<li><b>两种基本来源</b>（波特）：<b>成本领先</b>、<b>差异化</b>；配合“聚焦”形成三种通用战略。</li>
+<li><b>信息化落点</b>：降本（自动化、库存周转）与差异化（个性化服务、快速响应、数据驱动决策）。</li>
+</ul>
+
+<h3>4. 协同作用（Synergy）</h3>
+<ul>
+<li><b>含义</b>：企业内各业务单元、各环节之间相互配合，产生“<b>1 + 1 &gt; 2</b>”的整体效果。</li>
+<li><b>来源</b>：共享资源、共享渠道、共享技术、共享品牌、共享信息。</li>
+<li><b>信息化落点</b>：<b>信息共享是协同最直接的手段</b>——统一数据库、统一编码、跨部门流程集成，使同一份数据被多处复用。</li>
+</ul>
+
+<table>
+<tr><th>要素</th><th>一句话</th><th>典型问题</th></tr>
+<tr><td>经营范围</td><td>做哪些业务、到哪些市场</td><td>业务边界模糊、什么都想做</td></tr>
+<tr><td>资源配置</td><td>资源往哪儿投、投多少</td><td>资源分散、重点不突出</td></tr>
+<tr><td>竞争优势</td><td>凭什么比对手强</td><td>无差异、只能打价格战</td></tr>
+<tr><td>协同作用</td><td>内部能不能形成合力</td><td>各自为政、数据不通</td></tr>
+</table>
+
+<div class="tip"><b>记忆口诀</b>：<b>“做多大（范围）、怎么分（配置）、凭什么赢（优势）、能不能合（协同）”</b>。</div>
+</div>
+
+<div class="box">
+<h2>三、战略与信息系统的三种关系（常考简答）</h2>
+<ol>
+<li><b>支持型</b>：信息系统按现有战略与流程提供支撑，被动响应业务需求。</li>
+<li><b>使能型</b>：信息系统改变做事方式，使原本做不到的战略成为可能（如电商、平台化）。</li>
+<li><b>驱动型</b>：信息技术带来新的业务模式，反过来<b>塑造</b>企业战略（如数据驱动的精准营销、共享经济）。</li>
+</ol>
+<div class="wrong"><b>易错：</b>不要把“信息系统战略”写成“买什么软件、上什么系统”的清单——它首先回答的是<b>支撑什么战略目标、形成什么竞争优势</b>。</div>
+</div>
+  <div class="pager"><a href="第二章-企业与业务流程-考点.html">← 第二章 企业与流程</a><a href="第六章-数据库与大数据存储-考点.html">第六章 数据库 →</a></div>
+</div>
+</body>
+</html>
