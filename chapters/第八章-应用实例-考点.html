@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八章 应用实例 · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch8">← 管理信息系统总目录</a></div>
+<h1>第八章 应用实例</h1>
+<p class="small">考点：能按“背景—问题—系统方案—效果”四步复述一个完整案例</p>
+
+<div class="box">
+<h2>一、案例分析的通用答题框架</h2>
+<p>不管抽到哪个行业，案例题都按这四步写，阅卷点清晰：</p>
+<ol>
+<li><b>背景与目标</b>：企业做什么、规模多大、战略想往哪儿走；</li>
+<li><b>问题诊断</b>：从<b>流程、数据、组织</b>三方面指出痛点（信息孤岛、库存高、响应慢、决策靠经验）；</li>
+<li><b>系统方案</b>：上了什么系统（ERP / CRM / 数据仓库 / 数据挖掘），改造了哪些流程，数据如何集成；</li>
+<li><b>实施与效果</b>：分阶段上线、关键指标改善（周期缩短、库存下降、准确率提升）、经验与风险。</li>
+</ol>
+<div class="tip"><b>万能收尾</b>：信息系统不是买软件，而是“<b>战略—流程—数据—系统</b>四者对齐”的组织变革，成败取决于高层支持、流程再造与数据质量。</div>
+</div>
+
+<div class="box">
+<h2>二、三个典型实例（按上述框架组织，可当模板背）</h2>
+
+<h3>实例 1｜制造企业：ERP + MRP 打通产销存</h3>
+<ul>
+<li><b>问题</b>：销售、生产、采购各用一套 Excel，订单来了不知道库存，物料常缺件停线，呆滞料越堆越多。</li>
+<li><b>方案</b>：上 ERP，统一物料编码与 BOM；由销售订单驱动主生产计划，MRP 自动运算物料需求与采购建议；库存、采购、财务共用一套数据。</li>
+<li><b>效果</b>：库存周转加快、缺件停线减少、订单交付周期缩短；管理层可实时看到订单进度。</li>
+</ul>
+
+<h3>实例 2｜零售企业：CRM + 数据挖掘做精准营销</h3>
+<ul>
+<li><b>问题</b>：会员很多但沉睡率高，促销靠拍脑袋群发，转化率低。</li>
+<li><b>方案</b>：建客户数据库（交易、行为、偏好），用<b>聚类</b>做客户分群、用<b>关联规则</b>做购物篮分析、用<b>分类</b>预测流失倾向；按群体推送差异化权益。</li>
+<li><b>效果</b>：营销响应率与复购率提升，促销费用下降，高价值客户被识别并保住。</li>
+</ul>
+
+<h3>实例 3｜金融/风控：数据仓库 + 分类模型评估信用</h3>
+<ul>
+<li><b>问题</b>：审批靠人工经验，标准不一，坏账率难以控制。</li>
+<li><b>方案</b>：整合内外部数据建数据仓库，用历史违约样本训练<b>分类模型</b>（决策树/逻辑回归），输出信用评分，嵌入审批流程。</li>
+<li><b>效果</b>：审批效率提高、坏账率下降、标准统一可追溯。</li>
+</ul>
+
+<div class="wrong"><b>注意</b>：上面三个是<b>标准教科书式示例</b>，用来练答题结构；如果你老师课上讲了具体企业（如某超市、某银行），考试请换成老师那个案例的细节，框架不变。</div>
+</div>
+
+<div class="box">
+<h2>三、案例题常见追问</h2>
+<table>
+<tr><th>追问</th><th>答题要点</th></tr>
+<tr><td>为什么先做流程再造再上系统？</td><td>把错的流程固化进软件，只会更快地做错事；BPR 在前，系统固化在后</td></tr>
+<tr><td>系统上了为什么没效果？</td><td>数据质量差、流程没改、只做部门级应用形成新孤岛、缺考核与培训</td></tr>
+<tr><td>如何评价投资回报？</td><td>可量化指标（周期、成本、库存、准确率）+ 不可量化收益（决策质量、客户满意度）</td></tr>
+</table>
+</div>
+  <div class="pager"><a href="第七章-数据挖掘-考点.html">← 第七章 数据挖掘</a><a href="第十章-决策与决策支持-考点.html">第十章 决策 →</a></div>
+</div>
+</body>
+</html>
