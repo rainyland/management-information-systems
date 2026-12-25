@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一章 计算机基础 · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch1">← 管理信息系统总目录</a></div>
+<h1>第一章 计算机与信息系统硬件基础</h1>
+<p class="small">考点：摩尔定律 · 计算机五大部件 · 运算器与控制器 · 存储器与内存 · 边缘计算</p>
+
+<div class="box">
+<h2>一、摩尔定律</h2>
+<p><b>提出者与出处</b>：Intel 创始人之一<b>戈登·摩尔</b>（Gordon Moore），1965 年提出。</p>
+<p><b>原始表述</b>：集成电路上可容纳的晶体管数目，约每隔 18～24 个月便增加一倍，性能提升一倍，而价格下降一半。</p>
+
+<table>
+<tr><th>要点</th><th>说明</th></tr>
+<tr><td>观察对象</td><td>集成电路（芯片）上的<b>晶体管数量</b></td></tr>
+<tr><td>周期</td><td>约 18～24 个月翻一番（常被简化为“18 个月”）</td></tr>
+<tr><td>本质</td><td>不是物理定律，而是对半导体产业<b>经验规律的总结与预测</b></td></tr>
+<tr><td>带来的影响</td><td>计算能力指数级增长、单位算力成本持续下降，成为 IT 产业投资与产品规划的节奏依据</td></tr>
+</table>
+
+<div class="tip"><b>为什么信息系统越来越普及？</b>摩尔定律使硬件“更快更便宜”，同样的钱能买到成倍算力与存储，才使企业大规模上信息系统在经济上可行。</div>
+<div class="wrong"><b>易错：</b>摩尔定律讲的是<b>晶体管数量/集成度</b>翻番，不是“计算机价格每 18 个月翻倍”，也不是“数据量翻番”。如今受<b>物理极限、散热与制造成本</b>制约，其节奏已明显放缓。</div>
+</div>
+
+<div class="box">
+<h2>二、计算机五大部件</h2>
+<p>依据<b>冯·诺依曼体系结构</b>，计算机由五大部件组成：</p>
+<table>
+<tr><th>部件</th><th>核心职能</th><th>通俗理解</th></tr>
+<tr><td>运算器</td><td>完成算术运算与逻辑运算</td><td>“算”的地方</td></tr>
+<tr><td>控制器</td><td>指挥、协调各部件按指令有序工作</td><td>“指挥中心”</td></tr>
+<tr><td>存储器</td><td>存放程序与数据</td><td>“记忆”的地方</td></tr>
+<tr><td>输入设备</td><td>把外部信息送入计算机（键盘、鼠标、扫描仪、传感器）</td><td>“入口”</td></tr>
+<tr><td>输出设备</td><td>把处理结果送出（显示器、打印机）</td><td>“出口”</td></tr>
+</table>
+
+<div class="tip"><b>关键关系：</b>运算器 + 控制器 = <b>中央处理器 CPU</b>；CPU 与内存储器合称<b>主机</b>；输入、输出设备与外存合称<b>外部设备（外设）</b>。</div>
+<div class="wrong"><b>易错：</b>五大部件里没有“CPU”，CPU 是运算器与控制器的合称；硬盘属于<b>外存（存储器的一种）</b>，不属于输入设备。</div>
+</div>
+
+<div class="box">
+<h2>三、控制器</h2>
+<p>控制器是计算机的<b>指挥中心</b>，本身不运算数据，靠发出一系列控制信号让各部件协同。</p>
+<ul>
+<li><b>取指令</b>：从内存取出下一条指令；</li>
+<li><b>分析指令</b>：译码，判断要做什么操作、操作数在哪；</li>
+<li><b>执行指令</b>：向运算器、存储器、I/O 发出控制信号；</li>
+<li>由<b>程序计数器 PC</b>、<b>指令寄存器 IR</b>、<b>指令译码器</b>、<b>时序控制电路</b>等构成。</li>
+</ul>
+<div class="tip">一句话：<b>运算器干活，控制器发号施令，存储器存东西，输入输出负责进出。</b></div>
+</div>
+
+<div class="box">
+<h2>四、存储器与内存</h2>
+<table>
+<tr><th>分类</th><th>别称</th><th>特点</th><th>典型例子</th></tr>
+<tr><td>内存（主存）</td><td>Memory / RAM</td><td>CPU 可直接访问；<b>速度快、容量小、价格高</b>；<b>断电后 RAM 内容丢失</b>（易失性）</td><td>内存条 DDR</td></tr>
+<tr><td>外存（辅存）</td><td>Storage</td><td>容量大、价格低、<b>断电不丢失</b>；CPU 不能直接执行其中的程序，需先调入内存</td><td>硬盘、U 盘、光盘、磁带</td></tr>
+</table>
+<ul>
+<li><b>内存细分</b>：RAM（随机读写、易失，程序运行区）、ROM（只读、非易失，存固化程序）、Cache（高速缓冲，位于 CPU 与内存之间，速度最快、容量最小）。</li>
+<li><b>存储容量单位</b>：1 B = 8 bit；1 KB = 1024 B；1 MB = 1024 KB；1 GB = 1024 MB；1 TB = 1024 GB。</li>
+<li><b>三级存储体系</b>：Cache → 内存 → 外存，越靠上越快越贵越小。</li>
+</ul>
+<div class="wrong"><b>易错：</b>“内存越大运行越快”只在内存不足、频繁读写硬盘（虚拟内存）时才明显；程序<b>关机即消失</b>的是 RAM，不是硬盘。</div>
+</div>
+
+<div class="box">
+<h2>五、边缘计算</h2>
+<p><b>定义</b>：把数据的处理与存储<b>下沉到靠近数据产生端（终端、网关、基站、边缘服务器）</b>一侧完成，而不必全部上传到云端数据中心。</p>
+
+<table>
+<tr><th>对比项</th><th>云计算</th><th>边缘计算</th></tr>
+<tr><td>处理位置</td><td>远端数据中心，集中</td><td>靠近数据源的边缘侧，分布式</td></tr>
+<tr><td>时延</td><td>较高（受网络往返影响）</td><td><b>低</b>，可做到毫秒级</td></tr>
+<tr><td>带宽占用</td><td>大，原始数据全部上传</td><td>小，本地先过滤/聚合，只上传结果</td></tr>
+<tr><td>适用场景</td><td>大规模存储、复杂训练、非实时业务</td><td>实时性要求高、数据量大、网络不稳定、隐私敏感</td></tr>
+</table>
+
+<div class="tip"><b>典型应用</b>：工业设备预测性维护、自动驾驶与车路协同、智慧安防视频分析、AR/VR、偏远矿区与海上平台。<br><b>关系</b>：边缘计算不是取代云计算，而是“<b>云—边—端</b>”协同：边缘做实时就近处理，云做全局存储与深度分析。</div>
+<div class="wrong"><b>易错：</b>边缘计算的核心优势是<b>降低时延、节省带宽、保护本地数据</b>，不是“算力比云更强”或“不需要云”。</div>
+</div>
+  <div class="pager"><span>已是第一章</span><a href="第二章-企业与业务流程-考点.html">第二章 企业与流程 →</a></div>
+</div>
+</body>
+</html>
