@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十章 决策 · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch10">← 管理信息系统总目录</a></div>
+<h1>第十章 决策与决策支持</h1>
+<p class="small">考点：决策的四个阶段 —— 识别 · 设计 · 选择 · 实施（西蒙模型）</p>
+
+<div class="box">
+<h2>一、决策与西蒙的四阶段模型</h2>
+<p><b>决策</b>：为实现某一目标，在若干可行方案中<b>选择</b>一个方案并付诸行动的过程。诺贝尔经济学奖得主<b>赫伯特·西蒙</b>提出决策过程四阶段。</p>
+
+<table>
+<tr><th>阶段</th><th>英文</th><th>核心任务</th><th>要回答的问题</th></tr>
+<tr><td><b>识别（情报）阶段</b></td><td>Intelligence</td><td>发现问题与机会，收集信息，界定问题的性质、范围与原因</td><td>“出了什么问题？机会在哪？”</td></tr>
+<tr><td><b>设计阶段</b></td><td>Design</td><td>拟定并分析各种可行方案，建立方案的评价标准与模型</td><td>“有哪些办法？各自后果如何？”</td></tr>
+<tr><td><b>选择阶段</b></td><td>Choice</td><td>按标准评价比较各方案，作出抉择</td><td>“选哪一个？”</td></tr>
+<tr><td><b>实施阶段</b></td><td>Implementation</td><td>执行方案，跟踪反馈，根据结果再调整</td><td>“做得怎么样？要不要修正？”</td></tr>
+</table>
+
+<div class="tip"><b>口诀</b>：<b>“找问题—想办法—拍板—落地”</b>，对应识别、设计、选择、实施。四阶段常是<b>循环</b>的：实施中发现新问题，重新回到识别阶段。</div>
+<div class="wrong"><b>易错：</b>①把“收集信息”当成决策之外的准备工作——它就是<b>识别阶段</b>；②漏掉实施阶段，决策不止于“选”，还包括执行与反馈；③顺序颠倒（先设计再识别是错的，问题没界定清楚无从设计）。</div>
+</div>
+
+<div class="box">
+<h2>二、决策的三种类型与信息系统的对应</h2>
+<table>
+<tr><th>类型</th><th>特点</th><th>典型例子</th><th>支撑系统</th></tr>
+<tr><td>结构化决策</td><td>问题明确、规则固定、可程序化</td><td>库存补货量计算、工资核算</td><td>TPS / ERP（事务处理系统）</td></tr>
+<tr><td>半结构化决策</td><td>部分可程序化，部分靠判断</td><td>年度销售预算、设备采购方案</td><td><b>DSS 决策支持系统</b></td></tr>
+<tr><td>非结构化决策</td><td>新颖、无固定规则、靠经验直觉</td><td>是否进入新市场、并购</td><td>EIS 高层信息系统（提供信息，不代决策）</td></tr>
+</table>
+<div class="tip"><b>DSS 的定位</b>：支持<b>半结构化</b>决策，由数据、模型、对话（人机接口）三部分构成，强调“<b>支持</b>而非替代”人的判断。</div>
+</div>
+
+<div class="box">
+<h2>三、决策质量的影响因素（简答常考）</h2>
+<ul>
+<li><b>信息质量</b>：是否及时、准确、完整、相关——信息系统的核心贡献正在于此；</li>
+<li><b>决策者因素</b>：知识经验、风险偏好、认知偏差（如过度自信、锚定）；</li>
+<li><b>组织与环境</b>：权限划分、时间压力、激励与问责机制；</li>
+<li><b>方法工具</b>：是否用模型量化比较，而非凭感觉拍板。</li>
+</ul>
+<div class="wrong"><b>提醒</b>：信息越多不等于决策越好，存在<b>信息过载</b>；系统的价值在于把“海量数据”收敛成“可用信息”。</div>
+</div>
+  <div class="pager"><a href="第八章-应用实例-考点.html">← 第八章 应用实例</a><a href="第十一章-管理信息系统与典型系统-考点.html">第十一章 MIS与ERP →</a></div>
+</div>
+</body>
+</html>
