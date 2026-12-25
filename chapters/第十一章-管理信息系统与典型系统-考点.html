@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十一章 MIS与ERP · 管理信息系统</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+  .dsp{padding:16px 18px 6px;border:0}
+  .dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch11">← 管理信息系统总目录</a></div>
+<h1>第十一章 管理信息系统与典型应用系统</h1>
+<p class="small">考点：广义 / 狭义管理信息系统 · 高层信息系统 EIS · ERP · MRP · CRM</p>
+
+<div class="box">
+<h2>一、狭义的管理信息系统（MIS）</h2>
+<p><b>定义</b>：以计算机和网络为基础、以<b>人为主导</b>，利用计算机硬件、软件、数据库等，对组织内部信息进行收集、传输、加工、存储、维护和使用，以<b>支持中层管理控制与日常业务运行</b>的系统。</p>
+<ul>
+<li>处理的是<b>结构化、例行</b>问题，输出多为<b>报表</b>（周期报表、异常报表、需求报表）；</li>
+<li>服务于<b>中层管理者</b>，重心是“把已有数据变成有用报表”；</li>
+<li>依赖 TPS（事务处理系统）提供的基础数据。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>二、广义的管理信息系统</h2>
+<p><b>定义</b>：泛指组织中以信息技术为手段、服务于管理活动的<b>各类信息系统的总称</b>，是一个体系，而非某一个软件。</p>
+<table>
+<tr><th>层次</th><th>系统</th><th>面向对象</th><th>主要功能</th></tr>
+<tr><td>业务处理层</td><td>TPS 事务处理系统</td><td>一线操作人员</td><td>记录日常交易（订单、收付款）</td></tr>
+<tr><td>管理控制层</td><td>MIS 管理信息系统</td><td>中层管理者</td><td>汇总报表、计划与控制</td></tr>
+<tr><td>决策层</td><td>DSS 决策支持系统</td><td>中高层</td><td>模型分析、方案比较、半结构化决策</td></tr>
+<tr><td>战略层</td><td>EIS 高层信息系统</td><td>高层领导</td><td>关键指标、外部信息、趋势洞察</td></tr>
+<tr><td>职能集成层</td><td>ERP / CRM / SCM / KM</td><td>全组织</td><td>跨部门资源集成与协同</td></tr>
+</table>
+<div class="tip"><b>一句话区分</b>：<b>狭义 MIS 是一个系统（给中层看报表）；广义 MIS 是一个家族（从 TPS 到 ERP 全包括）。</b></div>
+<div class="wrong"><b>易错：</b>答题时“管理信息系统”到底指狭义还是广义要先点明；题目问“广义 MIS 包括哪些”，要答出一串系统名而不是只写报表系统。</div>
+</div>
+
+<div class="box">
+<h2>三、高层信息系统 EIS</h2>
+<p><b>定义</b>：Executive Information System，面向<b>高层管理者</b>的信息系统（又称经理信息系统 EIS/ESS），为战略层服务。</p>
+<ul>
+<li><b>特点</b>：界面极简友好、以<b>图形与仪表盘</b>呈现、支持<b>层层下钻</b>（汇总→明细）、支持外部信息（行业、政策、竞争对手）、支持异常预警；</li>
+<li><b>不提供</b>复杂模型运算（那是 DSS 的事），主要解决“<b>看得见、看得快</b>”；</li>
+<li>典型输出：关键绩效指标（KPI）看板、经营驾驶舱。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>四、MRP → MRP II → ERP 的演进（重点）</h2>
+<table>
+<tr><th>阶段</th><th>全称</th><th>解决什么</th><th>核心输入</th></tr>
+<tr><td><b>MRP</b></td><td>物料需求计划 Material Requirements Planning</td><td>“<b>需要什么料、需要多少、什么时候要</b>”</td><td>主生产计划 MPS、物料清单 BOM、库存记录</td></tr>
+<tr><td>闭环 MRP</td><td>Closed-loop MRP</td><td>加入<b>能力需求计划</b>与执行反馈，形成计划—执行—反馈闭环</td><td>+ 工艺路线、工作中心</td></tr>
+<tr><td><b>MRP II</b></td><td>制造资源计划 Manufacturing Resource Planning</td><td>把<b>资金流</b>纳入，生产与财务一体化</td><td>+ 成本、财务、销售</td></tr>
+<tr><td><b>ERP</b></td><td>企业资源计划 Enterprise Resource Planning</td><td>跳出“制造”，覆盖<b>全企业资源与供应链</b></td><td>+ 采购、销售、库存、人力、供应链、客户</td></tr>
+</table>
+<div class="tip"><b>记忆</b>：<b>MRP 算物料 → 闭环 MRP 管能力 → MRP II 加钱 → ERP 管全企业。</b></div>
+
+<h3>ERP 的要点</h3>
+<ul>
+<li><b>核心思想</b>：以<b>供应链管理</b>为主线，把企业内部与上下游的资源集成到一个系统中，实现物流、资金流、信息流<b>三流合一</b>；</li>
+<li><b>主要模块</b>：财务、采购、生产制造、销售分销、库存、人力资源、设备维护；</li>
+<li><b>技术特征</b>：<b>统一数据库、统一编码、模块集成、实时共享</b>——一次录入，全公司可用；</li>
+<li><b>实施关键</b>：先做流程重组与基础数据（BOM、物料编码）治理，再谈上线；高层推动、分阶段实施、重视培训。</li>
+</ul>
+<div class="wrong"><b>易错：</b>ERP 不是“财务软件加大号”，也不是 MRP II 的简单改版——分界在于<b>范围从制造扩展到全企业与供应链</b>。实施失败最常见原因：流程没理顺、基础数据不准、把系统当 IT 项目而非管理变革。</div>
+</div>
+
+<div class="box">
+<h2>五、CRM 客户关系管理</h2>
+<p><b>定义</b>：以<b>客户为中心</b>的经营理念与信息系统，通过识别、获取、保持和提升客户价值，实现客户与企业双赢。</p>
+<table>
+<tr><th>维度</th><th>内容</th></tr>
+<tr><td>理念层</td><td>客户是资产，从“以产品为中心”转向“以客户为中心”，追求客户终身价值与满意度</td></tr>
+<tr><td>流程层</td><td>市场营销 → 销售 → 服务支持 的全生命周期管理</td></tr>
+<tr><td>系统层</td><td>客户数据库、销售自动化、营销自动化、服务与呼叫中心、数据分析</td></tr>
+<tr><td>分析型 CRM</td><td>用数据挖掘做客户分群、流失预警、交叉销售（与第七章的关联规则、分类、聚类直接呼应）</td></tr>
+</table>
+<div class="tip"><b>三者关系</b>：<b>ERP 管“内部资源与流程”，CRM 管“外部客户”，SCM 管“上下游供应链”</b>；三者数据打通，才形成完整的企业信息化体系。</div>
+</div>
+
+<div class="box">
+<h2>六、全章对比速记</h2>
+<table>
+<tr><th>系统</th><th>面向</th><th>核心问题</th><th>关键词</th></tr>
+<tr><td>TPS</td><td>操作层</td><td>把交易记下来</td><td>日常事务、数据结构化</td></tr>
+<tr><td>MIS（狭义）</td><td>中层</td><td>把数据变成报表</td><td>结构化问题、定期报表</td></tr>
+<tr><td>DSS</td><td>中高层</td><td>方案比选</td><td>半结构化、模型库</td></tr>
+<tr><td>EIS</td><td>高层</td><td>快速看清全局</td><td>仪表盘、下钻、外部信息</td></tr>
+<tr><td>MRP</td><td>生产</td><td>要什么料、要多少、何时要</td><td>MPS + BOM + 库存</td></tr>
+<tr><td>ERP</td><td>全企业</td><td>资源集成、三流合一</td><td>供应链、统一数据库</td></tr>
+<tr><td>CRM</td><td>客户</td><td>获客、留客、提升价值</td><td>以客户为中心、客户终身价值</td></tr>
+</table>
+</div>
+  <div class="pager"><a href="第十章-决策与决策支持-考点.html">← 第十章 决策</a><span>后续章节待补</span></div>
+</div>
+</body>
+</html>
